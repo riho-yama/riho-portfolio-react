@@ -24,11 +24,11 @@ function How() {
                 <h2 className="sec_ttl fadein"><span className="num">02</span>How I work</h2>
                 <ol className="how_list js-active">
                     {howItems.map((item) => (
-                        <li class="how_item" key={item.num}>
-                            <p class="how_num en" aria-hidden="true"><span>{item.num}</span></p>
+                        <li className="how_item" key={item.num}>
+                            <p className="how_num en" aria-hidden="true"><span>{item.num}</span></p>
                             <div>
-                                <h3 class="how_ttl heading"><span>{item.title}</span></h3>
-                                <p class="how_txt">{item.text}</p>
+                                <h3 className="how_ttl heading"><span>{item.title}</span></h3>
+                                <p className="how_txt">{item.text}</p>
                             </div>
                         </li>
                     ))}
