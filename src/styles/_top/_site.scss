@@ -1,0 +1,98 @@
+@use '../_mixin' as *;
+@use '../_common' as c;
+
+.site_txt {
+    margin-bottom: spf(40);
+
+    @include pc {
+        max-width: 680px;
+        margin-bottom: 56px;
+    }
+}
+
+.site_steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    @include pc {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+    &.move{
+        .site_step{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+.site_step {
+    border: 1px solid c.$line;
+    padding: 18px 16px;
+    transform: translateX(-50px);
+    opacity: 0;
+    transition: opacity .6s ease,transform 1s ease;
+    font-feature-settings: "palt";
+
+    @for $i from 2 through 4 {
+        &:nth-child(#{$i}) {
+            transition-delay: ($i - 1) * .15s;
+        }
+    }
+    @include pc {
+        padding: 28px 24px;
+        white-space: nowrap;
+    }
+}
+
+.site_step-label {
+    color: c.$gray;
+    font-size: spf(11);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+
+    @include pc {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        margin-bottom: 12px;
+    }
+}
+
+.site_step-ttl {
+    font-size: spf(14);
+    font-weight: 700;
+    line-height: 1.7;
+
+    @include pc {
+        font-size: 16px;
+    }
+}
+
+.site_link {
+    margin-top: spf(28);
+    font-size: spf(14);
+    overflow: hidden;
+    a {
+        border-bottom: solid 1px c.$text;
+        display: inline-flex;
+        .git_arrow{
+            overflow: hidden;
+            &-inner{
+                display: block;
+            }
+        }
+        &:hover{
+            .git_arrow{
+                &-inner{
+                    animation: Arrow 1s ease;
+                }
+            }
+        }
+    }
+    
+    @include pc {
+        margin-top: 32px;
+        font-size: 15px;
+    }
+}

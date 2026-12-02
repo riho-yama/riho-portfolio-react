@@ -1,0 +1,96 @@
+@use '../_mixin' as *;
+@use '../_common' as c;
+
+.hero {
+    padding: spf(88) 0 spf(80);
+    position: relative;
+    height: 100vh;
+    @include pc {
+        padding: pcf(80) 0 pcf(80);
+    }
+    .inner{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+
+        @include pc{
+            width: pcf(1200);
+        }
+        
+    }
+    &.start{
+        .hero_label-type span{
+            opacity: 1;
+            transition: opacity 0s calc(var(--i) * var(--speed));
+        }
+    }
+}
+
+.hero_label {
+    font-size: spf(11);
+    letter-spacing: 0.12em;
+    color: c.$gray;
+    margin-bottom: spf(28);
+
+    @include pc {
+        font-size: 13px;
+        margin-bottom: 40px;
+    }
+    &-type{
+        --speed: 60ms;
+        span{
+            opacity: 0;
+        }
+    }
+}
+
+.hero_ttl {
+    font-size: spf(38);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+
+    @include pc {
+        font-size: clamp(56px, 5.5vw, 80px);
+        line-height: 1.35;
+    }
+}
+
+.hero_ttl-accent {
+    color: c.$accent;
+}
+
+.hero_lead {
+    margin-top: spf(32);
+    color: c.$text_sub;
+    font-size: spf(15);
+    line-height: 2;
+
+    @include pc {
+        max-width: 560px;
+        margin-top: 48px;
+        font-size: 17px;
+    }
+}
+
+.hero_name {
+    margin-top: spf(28);
+    font-size: spf(15);
+    font-weight: 500;
+
+    .en {
+        margin-left: 12px;
+        color: c.$gray;
+        font-weight: 400;
+    }
+
+    @include pc {
+        margin-top: 40px;
+        font-size: 16px;
+
+        .en {
+            margin-left: 16px;
+        }
+    }
+}

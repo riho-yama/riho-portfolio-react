@@ -1,0 +1,175 @@
+@use '../_mixin' as *;
+@use '../_common' as c;
+
+.about_wrap {
+    @include pc {
+        display: flex;
+        gap: 64px;
+    }
+    &.move{
+        .about_ttl,.about_txt{
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about_photo{
+            img{
+                transform: scale(1,1);
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.about_photo {
+    width: spCalc(300);
+    aspect-ratio: 4 / 5;
+    margin-bottom: spf(40);
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        transform: scale(1.1,1.1);
+        opacity: 0;
+        transition: 1.4s ease .5s;
+    }
+
+    @include pc {
+        flex: 0 0 360px;
+        width: 360px;
+        margin-bottom: 0;
+        align-self: flex-start;
+    }
+}
+
+.about_body {
+    @include pc {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.about_ttl {
+    font-size: spf(21);
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: spf(24);
+
+    @include pc {
+        font-size: 26px;
+        line-height: 1.6;
+        margin-bottom: 28px;
+    }
+}
+.about_ttl,.about_txt{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+
+}
+.about_ttl{
+    transition-delay: .25s;
+}
+.about_txt{
+    transition-delay: .5s;
+    + .about_txt{
+        margin-top: 10px;
+    }
+}
+
+// 趣味
+.hobby {
+    margin: spf(36) 0;
+    padding: 24px 20px;
+    background: c.$white;
+    border: 1px solid c.$line;
+
+    @include pc {
+        margin: 40px 0;
+        padding: 28px 32px;
+    }
+    .txt{
+        font-feature-settings: "palt";
+        text-align: justify;
+    }
+}
+
+.hobby_head {
+    margin-bottom: 16px;
+
+    @include pc {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+    }
+}
+
+.hobby_ttl {
+    color: c.$accent_dark;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+
+    @include pc {
+        margin-bottom: 0;
+    }
+}
+
+.hobby_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    li {
+        padding: 4px 12px;
+        border: 1px solid c.$line;
+        border-radius: 999px;
+        font-size: 12px;
+        line-height: 1.7;
+
+        @include pc {
+            padding: 4px 14px;
+            font-size: 13px;
+        }
+    }
+}
+
+// 経歴
+.career {
+    font-size: spf(14);
+    border-bottom: 1px solid c.$line;
+
+    @include pc {
+        font-size: 14px;
+    }
+}
+
+.career_item {
+    border-top: 1px solid c.$line;
+    padding: 14px 0;
+
+    dt {
+        color: c.$gray;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    dd {
+        line-height: 1.8;
+    }
+
+    @include pc {
+        display: grid;
+        grid-template-columns: 38% minmax(0, 1fr);
+        padding: 16px 0;
+
+        dt {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+    }
+}
