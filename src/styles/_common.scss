@@ -223,16 +223,16 @@ br.pc {
 }
 
 
-.fadein {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+// .fadein {
+//     opacity: 0;
+//     transform: translateY(24px);
+//     transition: opacity 0.8s ease, transform 0.8s ease;
 
-    &.in {
-        opacity: 1;
-        transform: none;
-    }
-}
+//     &.in {
+//         opacity: 1;
+//         transform: none;
+//     }
+// }
 
 @keyframes Arrow {
     0%,5%{

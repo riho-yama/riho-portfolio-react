@@ -1,4 +1,5 @@
 import { cases, others } from '../../data/works'
+import WorkCard from './WorkCard'
 
 function Works() {
     return (
@@ -6,13 +7,10 @@ function Works() {
         <section className="sec works" id="works">
             <div className="inner js-active">
                 <h2 className="sec_ttl fadein"><span className="num">01</span>Works</h2>
-
-                 
-
                 <ul className="works_list">
-                    {
-                        
-                    }
+                    {cases.map((item) => (
+                        <WorkCard key={item.slug} item={item}/>
+                    ))}
                 </ul> 
 
                 <div className="others">
@@ -37,4 +35,3 @@ function Works() {
 }
 
 export default Works
-
