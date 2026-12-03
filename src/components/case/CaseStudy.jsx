@@ -50,11 +50,49 @@ function CaseVisual({ c }) {
     )
 }
 
+function CaseBody ({ c }) {
+    return (
+        <div className='case_body inner'>
+            <nav className='case_toc fadein' aria-label="このページの目次">
+                <p className='case_toc-label en'>CONTENTS</p>
+                <ol>
+                    {c.points.map((p) => (
+                        <li key={p.id}>
+                            <a href={`#${p.id}`}>{p.toc}</a>
+                        </li>
+                    ))}
+                    <li><a href="#result">結果</a></li>
+                </ol>
+            </nav>
+        
+            <div className='case_main'>
+                {c.points.map((p, i) => {
+                    const num = String(i + 1).padStart(2, '0')
+
+                    return (
+                        <section className="case_point fadein" id={p.id} key={p.id}>
+                            <p className='case_point-num en' aria-hidden="true">{num}</p>
+                            <h2 className='case_point-ttl heading' dangerouslySetInnerHTML={{ __html: p.title}} />
+                            <div className='case_point-body' dangerouslySetInnerHTML={{ __html: p.body}} />
+                        </section>
+                    )
+                })}
+                <section className='case_result fadein' id="result">
+                    <h2 className='case_result-ttl'>結果</h2>
+                    <div dangerouslySetInnerHTML={{ __html: c.result }} />
+                </section>
+            </div>
+
+        </div>
+    )
+}
+
 function CaseStudy({ c }) {
     return (
         <article className='case start'>
             <CaseHead c={c} />
             <CaseVisual c={c} />
+            <CaseBody c={c} />
         </article>
     )
 }
