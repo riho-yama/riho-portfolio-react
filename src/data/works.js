@@ -39,7 +39,7 @@ export const cases = [
             point: '先輩エンジニアのサポートとして、<br class="sp">HTML/CSSで形をつくり、Reactでコンポーネント化。<br class="sp">microCMSからサムネイル/タイトル/URLを取得して表示。',
             thumb: 'thumb.jpg',
             thumbAlt: '社内の事例共有サイト「Nowledge」の記事一覧ページ',
-            link: false, // 社内向けのため、詳細ページもリンクも置かない
+            link: false, // 社内向けのためリンク付与しない
             note: '社内向けのため公開していません。面接時に画面共有でご紹介します。'
         }    
 ]
