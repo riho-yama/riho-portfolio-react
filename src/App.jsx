@@ -1,14 +1,16 @@
-import Footer from "./components/layout/Footer"
-import Header from "./components/layout/Header"
+
+import { Routes, Route } from 'react-router-dom'
 import Home from "./pages/Home"
+import Case from "./pages/Case"
 
 
 function App() { 
     return (
         <>
-            <Header home={true} />
-            <Home />
-            <Footer contact={true} />
+            <Routes>
+                <Route path="/" element={<Home />}/>
+                <Route path="/works/:slug" element={<Case />}/>
+            </Routes>
         </>
     )
  }

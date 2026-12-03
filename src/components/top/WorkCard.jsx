@@ -1,3 +1,5 @@
+import {Link} from 'react-router-dom'
+
 function WorkCard ({ item }) {
     const imgDir = `/assets/img/works/${item.slug}`
     const content = (
@@ -34,7 +36,7 @@ function WorkCard ({ item }) {
     if (item.link === false) {
         return (
             <li className="works_item fadein">
-                <div className="works_link work_link--static">
+                <div className="works_link works_link--static">
                     {content}
                 </div>
             </li>
@@ -43,9 +45,9 @@ function WorkCard ({ item }) {
 
     return (
         <li className="works_item fadein">
-            <a href={`/works/${ item.slug }`} className="works_link">
+            <Link to={`/works/${ item.slug }`} className="works_link">
                 {content}
-            </a>
+            </Link>
         </li>
     )
 }
