@@ -132,8 +132,8 @@ export const caseStudies = [
         num: '03',
         slug: 'noraneko',
         url: 'https://www.dot-st.com/studioclip/cp/sc2025noranekogundan',
-        title: 'ノラネコぐんだん コラボ',
-        titleHtml: 'ノラネコぐんだん<br class="sp"> コラボ',
+        title: 'ノラネコぐんだん studioclipコラボ',
+        titleHtml: 'ノラネコぐんだん<br class="sp"> studioclipコラボ',
         lead: '絵本「ノラネコぐんだん」とstudio CLIPのコラボ商品の特設サイト。ファンが見て楽しめるように、キャラクターが本当にしそうな動きを探して実装しました。',
         info: [
             { label: 'Client', value: 'アダストリア ／ studio CLIP' },

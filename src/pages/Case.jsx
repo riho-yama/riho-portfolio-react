@@ -2,6 +2,7 @@ import { useParams,Link } from 'react-router-dom'
 import { caseStudies } from '../data/cases'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
+import CaseStudy from '../components/case/CaseStudy'
 
 function Case() {
     const { slug } = useParams()
@@ -24,9 +25,7 @@ function Case() {
         <>
             <Header />
             <main>
-                <p>CASE {c.num}</p>
-                <h1>{c.title}</h1>
-                <p>{c.lead}</p>
+                <CaseStudy c={c} />
             </main>
             <Footer />
         </>
