@@ -34,11 +34,27 @@ function CaseHead({ c }) {
     )
 }
 
+function CaseVisual({ c }) {
+    const imgDir = `/assets/img/works/${c.slug}`
+
+    return (
+        <div className='case_visual fadein'>
+            <div className='case_visual-pc pc'>
+                <video src={`${imgDir}/${c.videoPc}`} poster={`${imgDir}/main-pc-poster.jpg`} width="1600" height="800" muted playsInline preload="metadata" aria-label={c.imgAlt}></video>
+            </div>
+        
+            <div className="case_visual-sp sp">
+                <video src={`${imgDir}/${c.videoSp}`} poster={`${imgDir}/main-sp-poster.jpg`} width="720" height="1280" muted playsInline preload="metadata" aria-label={c.imgAlt}></video>
+            </div>
+        </div>
+    )
+}
+
 function CaseStudy({ c }) {
     return (
         <article className='case start'>
             <CaseHead c={c} />
-            {}
+            <CaseVisual c={c} />
         </article>
     )
 }
