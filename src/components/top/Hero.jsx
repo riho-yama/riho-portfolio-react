@@ -1,6 +1,6 @@
-function Hero() {
+function Hero({ started = false }) {
     return(
-        <section className="hero" id="top">
+        <section className={started ? 'hero start' : 'hero'} id="top">
             <div className="inner">
                 <p className="hero_label en">PORTFOLIO — FRONT-END ENGINEER</p>
                 <h1 className="hero_ttl heading">らしさを、<br className="sp" />聞きとって、<br /><span className="hero_ttl-accent">動き</span>にする。</h1>

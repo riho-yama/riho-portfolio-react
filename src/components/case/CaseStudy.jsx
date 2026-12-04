@@ -100,9 +100,9 @@ function CaseNext({ c }) {
     )
 }
 
-function CaseStudy({ c }) {
+function CaseStudy({ c,started = false }) {
     return (
-        <article className='case start'>
+        <article className={started ? 'case start' : 'case'}>
             <CaseHead c={c} />
             <CaseVisual c={c} />
             <CaseBody c={c} />

@@ -21,10 +21,10 @@
         )
     }
 
-    function Header({ home = false }) {
+    function Header({ home = false, started = false }) {
         
         return (
-            <header className="header" data-header>
+            <header className={started ? 'header start' : 'header'} data-header>
                 {home && (
                     <>
                         <button type="button" className="header_menu-btn sp" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav" data-menu-button>
