@@ -91,8 +91,8 @@ function CaseNext({ c }) {
     return (
         <div className='case_next'>
             <div className='inner'>
-                <Link to="/#work" className='case_next-back'>← Works 一覧へ</Link>
-                <Link to={`/work/${c.next.slug}`} className='case_next-link'>
+                <Link to="/#works" className='case_next-back'>← Works 一覧へ</Link>
+                <Link to={`/works/${c.next.slug}`} className='case_next-link'>
                     <span className='en'>NEXT</span><span>{c.next.title} <span aria-hidden="true">→</span></span>
                 </Link>
             </div>
